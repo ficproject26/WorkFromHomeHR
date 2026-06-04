@@ -18,16 +18,21 @@ const loginUser = async (req, res) => {
     const cleanEmail = email.trim().toLowerCase();
 
     // Find user
+    console.log(`[LOGIN] Attempting login for email: '${cleanEmail}'`);
     const user = await dbService.users.findOne({ email: cleanEmail });
     if (!user) {
+      console.log(`[LOGIN] User not found for email: '${cleanEmail}'`);
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
     // Check password
+    console.log(`[LOGIN] User found. ID: ${user._id}. Checking password...`);
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
+      console.log(`[LOGIN] Password mismatch for email: '${cleanEmail}'`);
       return res.status(401).json({ message: 'Invalid email or password' });
     }
+    console.log(`[LOGIN] Password matches. Logging in.`);
 
     // Generate JWT
     const token = jwt.sign(

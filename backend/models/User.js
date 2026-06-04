@@ -18,6 +18,12 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  aadharCard: {
+    type: String
+  },
+  panCard: {
+    type: String
+  },
   role: {
     type: String,
     enum: ['admin', 'hr'],

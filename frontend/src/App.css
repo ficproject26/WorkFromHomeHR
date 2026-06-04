@@ -828,6 +828,8 @@ input:checked + .slider:before {
 
 .modal-body {
   padding: 24px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
 }
 
 .modal-content.large .detail-modal-body {

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { API_BASE } from '../App';
-import { KeyRound, Mail, AlertCircle } from 'lucide-react';
+import { KeyRound, Mail, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -41,9 +42,9 @@ function Login({ onLogin }) {
       <div className="auth-card fade-in">
         <div className="auth-header">
           <div className="logo-container">
-            <div className="logo-box">F</div>
+            <img src="/fic.jpeg" alt="Forge India Connect" style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover' }} />
             <div>
-              <div className="logo-text">FORGE INDIA</div>
+              <div className="logo-text">FORGE INDIA Connect</div>
               <div className="logo-subtext">Krishnagiri Branch</div>
             </div>
           </div>
@@ -99,13 +100,13 @@ function Login({ onLogin }) {
             <div style={{ position: 'relative' }}>
               <input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 className="input-field"
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                style={{ paddingLeft: '44px' }}
+                style={{ paddingLeft: '44px', paddingRight: '44px' }}
               />
               <KeyRound size={18} style={{
                 position: 'absolute',
@@ -114,6 +115,26 @@ function Login({ onLogin }) {
                 transform: 'translateY(-50%)',
                 color: '#94A3B8'
               }} />
+              <button 
+                type="button" 
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '14px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: '#94A3B8',
+                  padding: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
           </div>
 

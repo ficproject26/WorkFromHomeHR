@@ -210,9 +210,9 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
       {/* Header */}
       <header className="dashboard-header">
         <div className="header-left">
-          <div className="logo-box">F</div>
+          <img src="/fic.jpeg" alt="Forge India Connect" style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover' }} />
           <div>
-            <div className="logo-text" style={{ fontSize: 20 }}>FORGE INDIA</div>
+            <div className="logo-text" style={{ fontSize: 20 }}>FORGE INDIA Connect</div>
             <div className="branch-name">Krishnagiri Branch</div>
           </div>
           <span className="role-tag hr">HR Consultant</span>

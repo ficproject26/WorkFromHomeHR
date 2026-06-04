@@ -36,7 +36,7 @@ const getHRConsultants = async (req, res) => {
 // @route   POST /api/users/hr
 // @access  Private/Admin
 const createHRConsultant = async (req, res) => {
-  const { name, email, mobile, password } = req.body;
+  const { name, email, mobile, password, role, aadharCard, panCard } = req.body;
 
   try {
     if (!name || !email || !mobile || !password) {
@@ -56,7 +56,9 @@ const createHRConsultant = async (req, res) => {
       email,
       mobile,
       password: hashedPassword,
-      role: 'hr',
+      role: role || 'hr',
+      aadharCard: aadharCard || '',
+      panCard: panCard || '',
       badges: ['Newbie'],
       wfhStatus: false,
       status: 'inactive'

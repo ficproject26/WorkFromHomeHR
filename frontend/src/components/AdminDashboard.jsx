@@ -23,6 +23,9 @@ function AdminDashboard({ token, user, onLogout }) {
   const [newHREmail, setNewHREmail] = useState('');
   const [newHRMobile, setNewHRMobile] = useState('');
   const [newHRPassword, setNewHRPassword] = useState('');
+  const [newHRRole, setNewHRRole] = useState('hr');
+  const [newHRAadhar, setNewHRAadhar] = useState('');
+  const [newHRPan, setNewHRPan] = useState('');
   const [newHRError, setNewHRError] = useState('');
   
   // Filters
@@ -92,7 +95,10 @@ function AdminDashboard({ token, user, onLogout }) {
           name: newHRName,
           email: newHREmail,
           mobile: newHRMobile,
-          password: newHRPassword
+          password: newHRPassword,
+          role: newHRRole,
+          aadharCard: newHRAadhar,
+          panCard: newHRPan
         })
       });
 
@@ -106,6 +112,9 @@ function AdminDashboard({ token, user, onLogout }) {
       setNewHREmail('');
       setNewHRMobile('');
       setNewHRPassword('');
+      setNewHRRole('hr');
+      setNewHRAadhar('');
+      setNewHRPan('');
       setShowNewHRModal(false);
       
       // Refresh
@@ -144,9 +153,9 @@ function AdminDashboard({ token, user, onLogout }) {
       {/* Header */}
       <header className="dashboard-header">
         <div className="header-left">
-          <div className="logo-box">F</div>
+          <img src="/fic.jpeg" alt="Forge India Connect" style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover' }} />
           <div>
-            <div className="logo-text" style={{ fontSize: 20 }}>FORGE INDIA</div>
+            <div className="logo-text" style={{ fontSize: 20 }}>FORGE INDIA Connect</div>
             <div className="branch-name">Krishnagiri Branch</div>
           </div>
           <span className="role-tag admin">Admin</span>
@@ -379,7 +388,7 @@ function AdminDashboard({ token, user, onLogout }) {
         <div className="modal-overlay">
           <div className="modal-content">
             <div className="modal-header">
-              <h2 className="modal-title">Create New HR Consultant</h2>
+              <h2 className="modal-title">Create New Account</h2>
               <button className="modal-close" onClick={() => setShowNewHRModal(false)}>×</button>
             </div>
             <form onSubmit={handleCreateHR}>
@@ -449,6 +458,42 @@ function AdminDashboard({ token, user, onLogout }) {
                     required
                   />
                 </div>
+                <div className="form-group">
+                  <label className="form-label">Role</label>
+                  <select 
+                    className="input-field"
+                    value={newHRRole}
+                    onChange={(e) => setNewHRRole(e.target.value)}
+                  >
+                    <option value="hr">HR Consultant</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">Aadhar Card Number</label>
+                  <input
+                    type="text"
+                    className="input-field"
+                    placeholder="12-digit Aadhar"
+                    value={newHRAadhar}
+                    onChange={(e) => setNewHRAadhar(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">PAN Card Number</label>
+                  <input
+                    type="text"
+                    className="input-field"
+                    placeholder="PAN Number"
+                    value={newHRPan}
+                    onChange={(e) => setNewHRPan(e.target.value)}
+                    required
+                  />
+                </div>
+
               </div>
               <div className="modal-footer">
                 <button type="button" className="btn-outline" onClick={() => setShowNewHRModal(false)}>Cancel</button>
