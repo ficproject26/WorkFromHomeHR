@@ -143,18 +143,6 @@ function Login({ onLogin }) {
           </button>
         </form>
 
-        <div style={{
-          marginTop: 24,
-          paddingTop: 16,
-          borderTop: '1px solid var(--border-color)',
-          fontSize: '12px',
-          color: 'var(--text-light)',
-          textAlign: 'center',
-          lineHeight: '1.6'
-        }}>
-          <div><strong>Demo Admin:</strong> admin@forgeindia.in / adminpassword</div>
-          <div><strong>Demo HR:</strong> priya@forgeindia.in / hrpassword</div>
-        </div>
       </div>
     </div>
   );
