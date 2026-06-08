@@ -6,6 +6,8 @@
   --secondary-color: #FFC72C;
   --background-color: #F8FAFC;
   --card-bg: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-muted: #F1F5F9;
   --text-dark: #1E293B;
   --text-light: #64748B;
   --border-color: #E2E8F0;
@@ -20,14 +22,58 @@
   /* Badges */
   --badge-newbie: #10B981;
   --badge-activebee: #F59E0B;
-  
+}
+
+[data-theme='dark'] {
+  --primary-color: #3B82F6;
+  --primary-hover: #2563EB;
+  --secondary-color: #FBBF24;
+  --background-color: #0F172A;
+  --card-bg: #1E293B;
+  --bg-subtle: #1E293B;
+  --bg-muted: #0F172A;
+  --text-dark: #F8FAFC;
+  --text-light: #94A3B8;
+  --border-color: #334155;
+
+  --status-new: #60A5FA;
+  --status-followup: #FB923C;
+  --status-exemption: #C084FC;
+  --status-converted: #34D399;
+  --status-notinterested: #94A3B8;
+
+  --shadow-sm: 0 4px 0px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 0px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 0px rgba(0, 0, 0, 0.8);
+}
+
+:root {
   --font-family: 'Outfit', sans-serif;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 30px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-  --border-radius: 16px;
-  --border-radius-sm: 8px;
-  --border-radius-lg: 24px;
+  --shadow-sm: 0 4px 0px rgba(203, 213, 225, 0.5);
+  --shadow-md: 0 6px 0px rgba(203, 213, 225, 0.8);
+  --shadow-lg: 0 8px 0px rgba(203, 213, 225, 1);
+  
+  /* 3D Specific Shadows - Duolingo Style */
+  --shadow-3d-btn: 0 4px 0px var(--primary-hover);
+  --shadow-3d-btn-active: 0 0px 0px var(--primary-hover);
+  
+  --shadow-3d-danger: 0 4px 0px #B91C1C;
+  --shadow-3d-danger-active: 0 0px 0px #B91C1C;
+
+  --shadow-3d-yellow: 0 4px 0px #D97706;
+  --shadow-3d-yellow-active: 0 0px 0px #D97706;
+
+  --border-radius: 20px;
+  --border-radius-sm: 14px;
+  --border-radius-lg: 28px;
+  
+  --card-border: 2px solid var(--border-color);
+}
+
+[data-theme='dark'] {
+  --shadow-sm: 0 4px 0px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 0px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 0px rgba(0, 0, 0, 0.8);
 }
 
 * {
@@ -59,4 +105,26 @@ button {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* 3D Moving Grid Background */
+.bg-3d {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background-color: var(--background-color);
+  background-image: 
+    linear-gradient(var(--border-color) 2px, transparent 2px),
+    linear-gradient(90deg, var(--border-color) 2px, transparent 2px);
+  background-size: 60px 60px;
+  transform: perspective(1000px) rotateX(60deg) scale(2.5);
+  transform-origin: top center;
+  animation: gridMove 10s linear infinite;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+@keyframes gridMove {
+  from { transform: perspective(1000px) rotateX(60deg) scale(2.5) translateY(0); }
+  to { transform: perspective(1000px) rotateX(60deg) scale(2.5) translateY(60px); }
 }

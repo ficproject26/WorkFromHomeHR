@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { API_BASE } from '../App';
 import { Coffee, LogOut, Plus, RefreshCw, Send, Sparkles, Smartphone, Mail } from 'lucide-react';
 import LeadModal from './LeadModal';
+import DailyQuoteModal from './DailyQuoteModal';
+import BreakQuoteModal from './BreakQuoteModal';
+import ClockOutModal from './ClockOutModal';
 
 function HRDashboard({ token, user, onLogout, onUserUpdate }) {
   const [activeTab, setActiveTab] = useState('new-leads'); // new-leads, own-leads, follow-up, converted, profile
@@ -15,6 +18,12 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
   
   // Lead Update Modal state
   const [selectedLead, setSelectedLead] = useState(null);
+  
+  // Break Modal state
+  const [showBreakModal, setShowBreakModal] = useState(false);
+  
+  // Clock Out Modal state
+  const [showClockOutModal, setShowClockOutModal] = useState(false);
   
   // Own Lead Form state
   const [singleName, setSingleName] = useState('');
@@ -79,6 +88,9 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
       if (res.ok) {
         onUserUpdate(updatedUser);
         setCurrentUser(updatedUser);
+        if (updatedUser.status === 'break') {
+          setShowBreakModal(true);
+        }
         fetchHRData();
         if (activeTab === 'profile') fetchProfileData();
       }
@@ -123,7 +135,11 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
     }
   };
 
-  const handleClockOut = async () => {
+  const handleClockOut = () => {
+    setShowClockOutModal(true);
+  };
+
+  const confirmClockOut = async () => {
     try {
       const res = await fetch(`${API_BASE}/attendance/clock-out`, {
         method: 'POST',
@@ -135,6 +151,7 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
         setCurrentUser(data.user);
         fetchHRData();
         if (activeTab === 'profile') fetchProfileData();
+        setShowClockOutModal(false);
       }
     } catch (err) {
       console.error('Error clocking out:', err);
@@ -197,7 +214,8 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
   };
 
   // Filter leads by tab
-  const newLeads = leads.filter(l => l.status === 'New');
+  const newLeads = leads.filter(l => l.status === 'New' && l.source === 'admin');
+  const ownLeads = leads.filter(l => l.status === 'New' && l.source === 'hr');
   const followUpLeads = leads.filter(l => l.status === 'Follow Up' || l.status === 'Exemption');
   const convertedLeads = leads.filter(l => l.status === 'Converted');
 
@@ -254,8 +272,8 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
                 onClick={handleToggleBreak} 
                 className="btn-outline" 
                 style={{ 
-                  backgroundColor: isOnBreak ? '#FEF3C7' : '#FFFFFF',
-                  borderColor: isOnBreak ? '#F59E0B' : '#E2E8F0',
+                  backgroundColor: isOnBreak ? '#FEF3C7' : 'var(--card-bg)',
+                  borderColor: isOnBreak ? '#F59E0B' : 'var(--border-color)',
                   color: isOnBreak ? '#D97706' : 'var(--text-dark)'
                 }}
               >
@@ -348,9 +366,9 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
         {activeTab === 'new-leads' && (
           <div className="fade-in">
             {loading ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Leads...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Leads...</p>
             ) : newLeads.length === 0 ? (
-              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: 'var(--text-light)' }}>
                 No new leads available. Go to "Own Leads" to add more candidates.
               </div>
             ) : (
@@ -491,6 +509,59 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
                 </form>
               )}
             </div>
+
+            {/* Own Leads Table */}
+            <div style={{ marginTop: 40 }}>
+              <div className="content-header">
+                <h2>Your Added Leads</h2>
+                <p>Leads you've manually added (New status)</p>
+              </div>
+              
+              {ownLeads.length === 0 ? (
+                <div className="table-card" style={{ padding: 40, textAlign: 'center', color: 'var(--text-light)' }}>
+                  You haven't added any new leads yet.
+                </div>
+              ) : (
+                <div className="table-card">
+                  <div className="table-wrapper">
+                    <table className="custom-table">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Mobile</th>
+                          <th>Source</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {ownLeads.map(l => (
+                          <tr key={l._id}>
+                            <td style={{ fontWeight: 600 }}>{l.name}</td>
+                            <td>
+                              <a href={`tel:${l.mobile}`} style={{ color: 'var(--primary-color)', textDecoration: 'none', fontWeight: 500 }}>
+                                {l.mobile}
+                              </a>
+                            </td>
+                            <td>
+                              <span className="status-pill new">Self Added</span>
+                            </td>
+                            <td>
+                              <button 
+                                onClick={() => setSelectedLead(l)} 
+                                className="btn-outline" 
+                                style={{ padding: '6px 16px', fontSize: 12, borderRadius: 6 }}
+                              >
+                                Update
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -498,9 +569,9 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
         {activeTab === 'follow-up' && (
           <div className="fade-in">
             {loading ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Leads...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Leads...</p>
             ) : followUpLeads.length === 0 ? (
-              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: 'var(--text-light)' }}>
                 No active follow-ups or exemptions logged.
               </div>
             ) : (
@@ -554,9 +625,9 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
         {activeTab === 'converted' && (
           <div className="fade-in">
             {loading ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Leads...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Leads...</p>
             ) : convertedLeads.length === 0 ? (
-              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: 'var(--text-light)' }}>
                 No converted leads yet. Keep pushing!
               </div>
             ) : (
@@ -608,7 +679,7 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
         {activeTab === 'profile' && (
           <div className="fade-in">
             {profileLoading || !profileData ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Profile...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Profile...</p>
             ) : (
               <div className="profile-layout-grid">
                 
@@ -647,7 +718,7 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
                     </h3>
                     <div className="profile-badges-row">
                       {profileData.hr.badges?.length === 0 ? (
-                        <p style={{ color: '#64748B', fontSize: 13 }}>No badges awarded yet.</p>
+                        <p style={{ color: 'var(--text-light)', fontSize: 13 }}>No badges awarded yet.</p>
                       ) : (
                         profileData.hr.badges?.map((badge, idx) => (
                           <span 
@@ -706,6 +777,19 @@ function HRDashboard({ token, user, onLogout, onUserUpdate }) {
           }} 
         />
       )}
+
+      {/* Daily Motivation Modal */}
+      <DailyQuoteModal userName={currentUser.name} />
+
+      {/* Break Time Modal */}
+      <BreakQuoteModal isOpen={showBreakModal} onClose={() => setShowBreakModal(false)} />
+
+      {/* Clock Out Modal */}
+      <ClockOutModal 
+        isOpen={showClockOutModal} 
+        onCancel={() => setShowClockOutModal(false)} 
+        onConfirm={confirmClockOut} 
+      />
     </div>
   );
 }

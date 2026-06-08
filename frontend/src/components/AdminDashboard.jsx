@@ -247,9 +247,9 @@ function AdminDashboard({ token, user, onLogout }) {
             </div>
 
             {loading ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Team...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Team...</p>
             ) : consultants.length === 0 ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>No HR consultants registered yet.</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>No HR consultants registered yet.</p>
             ) : (
               <div className="consultants-grid">
                 {consultants.map(hr => {
@@ -313,8 +313,8 @@ function AdminDashboard({ token, user, onLogout }) {
                 <h2>Attendance Feed</h2>
                 <p>Real-time login status, breaks, and Work From Home tracking logs.</p>
               </div>
-              <div className="toggle-wrapper" style={{ backgroundColor: 'white', padding: '8px 16px', borderRadius: 20, border: '1px solid var(--border-color)' }}>
-                <span style={{ fontSize: 13, color: '#64748B' }}>Filter:</span>
+              <div className="toggle-wrapper" style={{ backgroundColor: 'var(--card-bg)', padding: '8px 16px', borderRadius: 20, border: '1px solid var(--border-color)' }}>
+                <span style={{ fontSize: 13, color: 'var(--text-light)' }}>Filter:</span>
                 <select 
                   value={attendanceFilter} 
                   onChange={(e) => setAttendanceFilter(e.target.value)}
@@ -327,9 +327,9 @@ function AdminDashboard({ token, user, onLogout }) {
             </div>
 
             {loading ? (
-              <p style={{ textAlign: 'center', color: '#64748B', padding: 40 }}>Loading Logs...</p>
+              <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 40 }}>Loading Logs...</p>
             ) : filteredAttendance.length === 0 ? (
-              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+              <div className="table-card" style={{ padding: 40, textAlign: 'center', color: 'var(--text-light)' }}>
                 No attendance logs found matching filter.
               </div>
             ) : (
@@ -354,7 +354,7 @@ function AdminDashboard({ token, user, onLogout }) {
                               <div style={{ fontWeight: 600 }}>{log.user?.name || 'Unknown'}</div>
                             </td>
                             <td>
-                              <span className="status-pill" style={{ backgroundColor: '#F1F5F9', color: '#1E293B', border: 'none', fontWeight: 600 }}>
+                              <span className="status-pill" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-dark)', border: 'none', fontWeight: 600 }}>
                                 {log.eventType?.replace('_', ' ')}
                               </span>
                             </td>

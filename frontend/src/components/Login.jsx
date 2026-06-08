@@ -146,9 +146,9 @@ function Login({ onLogin }) {
         <div style={{
           marginTop: 24,
           paddingTop: 16,
-          borderTop: '1px solid #E2E8F0',
+          borderTop: '1px solid var(--border-color)',
           fontSize: '12px',
-          color: '#64748B',
+          color: 'var(--text-light)',
           textAlign: 'center',
           lineHeight: '1.6'
         }}>
@@ -161,3 +161,4 @@ function Login({ onLogin }) {
 }
 
 export default Login;
+

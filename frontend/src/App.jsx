@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Sun, Moon } from 'lucide-react';
 import './App.css';
 import Login from './components/Login';
 import AdminDashboard from './components/AdminDashboard';
@@ -80,6 +81,17 @@ function App() {
     setUser(updatedUser);
   };
 
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
   if (loading) {
     return (
       <div style={{
@@ -91,24 +103,52 @@ function App() {
       }}>
         <div style={{ textAlign: 'center' }}>
           <div className="logo-box" style={{ margin: '0 auto 16px', animation: 'pulse-ring 2s infinite' }}>F</div>
-          <p style={{ color: '#64748B', fontWeight: 600 }}>Loading Forge India Portal...</p>
+          <p style={{ color: 'var(--text-light)', fontWeight: 600 }}>Loading Forge India Portal...</p>
         </div>
       </div>
     );
   }
 
-  if (!token || !user) {
-    return <Login onLogin={login} />;
-  }
-
   return (
-    <div className="App fade-in">
-      {user.role === 'admin' ? (
-        <AdminDashboard token={token} user={user} onLogout={logout} />
-      ) : (
-        <HRDashboard token={token} user={user} onLogout={logout} onUserUpdate={updateUserInfo} />
-      )}
-    </div>
+    <>
+      <div className="bg-3d"></div>
+      
+      {/* Global Theme Toggle */}
+      <button 
+        onClick={toggleTheme}
+        style={{
+          position: 'fixed',
+          bottom: 24,
+          left: 24,
+          zIndex: 9999,
+          background: 'var(--card-bg)',
+          color: 'var(--text-dark)',
+          border: 'var(--card-border)',
+          borderRadius: '50%',
+          width: 48,
+          height: 48,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: 'var(--shadow-md)',
+          cursor: 'pointer',
+          fontSize: 20
+        }}
+        title="Toggle Theme"
+      >
+        {theme === 'light' ? <Moon size={22} fill="currentColor" /> : <Sun size={22} fill="currentColor" />}
+      </button>
+
+      <div className="App fade-in">
+        {!token || !user ? (
+          <Login onLogin={login} />
+        ) : user.role === 'admin' ? (
+          <AdminDashboard token={token} user={user} onLogout={logout} />
+        ) : (
+          <HRDashboard token={token} user={user} onLogout={logout} onUserUpdate={updateUserInfo} />
+        )}
+      </div>
+    </>
   );
 }
 

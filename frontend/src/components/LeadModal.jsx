@@ -61,12 +61,12 @@ function LeadModal({ lead, token, onClose }) {
             {error && <p style={{ color: '#EF4444', fontSize: 13, marginBottom: 12 }}>{error}</p>}
             
             <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: 12, color: '#64748B', fontWeight: 600, marginBottom: 4 }}>CANDIDATE NAME</div>
+              <div style={{ fontSize: 12, color: 'var(--text-light)', fontWeight: 600, marginBottom: 4 }}>CANDIDATE NAME</div>
               <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-dark)' }}>{lead.name}</div>
             </div>
 
             <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: 12, color: '#64748B', fontWeight: 600, marginBottom: 4 }}>MOBILE NUMBER</div>
+              <div style={{ fontSize: 12, color: 'var(--text-light)', fontWeight: 600, marginBottom: 4 }}>MOBILE NUMBER</div>
               <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-dark)' }}>{lead.mobile}</div>
             </div>
 
@@ -86,10 +86,10 @@ function LeadModal({ lead, token, onClose }) {
                     style={{
                       padding: '12px',
                       borderRadius: '8px',
-                      border: status === opt.value ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
-                      backgroundColor: status === opt.value ? 'var(--primary-color)' : '#FFFFFF',
+                      border: status === opt.value ? '2px solid var(--primary-color)' : '2px solid var(--border-color)',
+                      backgroundColor: status === opt.value ? 'var(--primary-color)' : 'var(--card-bg)',
                       color: status === opt.value ? '#FFFFFF' : 'var(--text-dark)',
-                      fontWeight: 500,
+                      fontWeight: 600,
                       fontSize: '14px',
                       cursor: 'pointer',
                       textAlign: 'center',

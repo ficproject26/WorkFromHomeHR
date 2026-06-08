@@ -223,7 +223,7 @@ INCENTIVE BADGES AWARDED: ${hr.badges?.join(', ') || 'None'}
     return (
       <div className="modal-overlay">
         <div className="modal-content" style={{ padding: 40, textAlign: 'center' }}>
-          <p style={{ fontFamily: 'Outfit, sans-serif', color: '#64748B' }}>Loading profile details...</p>
+          <p style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--text-light)' }}>Loading profile details...</p>
         </div>
       </div>
     );
@@ -358,7 +358,7 @@ INCENTIVE BADGES AWARDED: ${hr.badges?.join(', ') || 'None'}
                 </div>
 
                 {leads.length === 0 ? (
-                  <p style={{ textAlign: 'center', color: '#64748B', padding: 20 }}>No leads assigned.</p>
+                  <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 20 }}>No leads assigned.</p>
                 ) : (
                   <div className="table-card">
                     <div className="table-wrapper">
@@ -410,7 +410,7 @@ INCENTIVE BADGES AWARDED: ${hr.badges?.join(', ') || 'None'}
                 </div>
 
                 {leads.filter(l => l.status === 'Follow Up').length === 0 ? (
-                  <p style={{ textAlign: 'center', color: '#64748B', padding: 20 }}>No follow-up leads.</p>
+                  <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 20 }}>No follow-up leads.</p>
                 ) : (
                   <div className="table-card">
                     <div className="table-wrapper">
@@ -550,7 +550,7 @@ INCENTIVE BADGES AWARDED: ${hr.badges?.join(', ') || 'None'}
                   <h3>Attendance Events</h3>
                 </div>
                 {attendance.length === 0 ? (
-                  <p style={{ textAlign: 'center', color: '#64748B', padding: 20 }}>No logs found.</p>
+                  <p style={{ textAlign: 'center', color: 'var(--text-light)', padding: 20 }}>No logs found.</p>
                 ) : (
                   <div className="table-card">
                     <div className="table-wrapper">
@@ -661,7 +661,7 @@ INCENTIVE BADGES AWARDED: ${hr.badges?.join(', ') || 'None'}
                   <h3 className="form-title" style={{ fontSize: 16, color: '#DC2626', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                     <AlertTriangle size={18} /> Danger Zone
                   </h3>
-                  <p style={{ fontSize: 13, color: '#64748B', marginBottom: 16 }}>
+                  <p style={{ fontSize: 13, color: 'var(--text-light)', marginBottom: 16 }}>
                     Permanently delete this consultant along with their leads & attendance.
                   </p>
                   <button 
